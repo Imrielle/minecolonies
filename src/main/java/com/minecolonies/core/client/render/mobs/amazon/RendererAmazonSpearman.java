@@ -15,7 +15,8 @@ public class RendererAmazonSpearman extends AbstractRendererAmazon<AbstractEntit
     /**
      * Texture of the entity.
      */
-    private static final ResourceLocation TEXTURE = new ResourceLocation("minecolonies:textures/entity/raiders/amazon_spearman.png");
+    private static final ResourceLocation TEXTURE1 = new ResourceLocation("minecolonies:textures/entity/raiders/amazon_spearman1.png");
+    private static final ResourceLocation TEXTURE2 = new ResourceLocation("minecolonies:textures/entity/raiders/amazon_spearman2.png");
 
     /**
      * Constructor method for renderer
@@ -24,13 +25,17 @@ public class RendererAmazonSpearman extends AbstractRendererAmazon<AbstractEntit
      */
     public RendererAmazonSpearman(final EntityRendererProvider.Context context)
     {
-        super(context, new ModelAmazonSpearman(context.bakeLayer(ClientRegistryHandler.AMAZON_SPEARMAN)), 0.5F);
+        super(context, new ModelAmazonSpearman(context.bakeLayer(ClientRegistryHandler.AMAZON)), 0.5F);
     }
 
     @NotNull
     @Override
-    public ResourceLocation getTextureLocation(@NotNull final AbstractEntityMinecoloniesMonster entity)
+    public ResourceLocation getTextureLocation(final AbstractEntityMinecoloniesMonster entity)
     {
-        return TEXTURE;
+        if (entity.getTextureId() == 1)
+        {
+            return TEXTURE2;
+        }
+        return TEXTURE1;
     }
 }

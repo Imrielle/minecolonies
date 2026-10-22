@@ -150,6 +150,8 @@ public class ClientRegistryHandler
     public static final ModelLayerLocation AMAZON_CHIEF = new ModelLayerLocation(new ResourceLocation(Constants.MOD_ID, "amazon_chief"), "amazon_chief");
     public static final ModelLayerLocation AMAZON_SPEARMAN = new ModelLayerLocation(new ResourceLocation(Constants.MOD_ID, "amazon_spearman"), "amazon_spearman");
 
+    public static final ModelLayerLocation BARBARIAN       = new ModelLayerLocation(new ResourceLocation(Constants.MOD_ID, "barbarian"), "barbarian");
+
     public static final ModelLayerLocation SCARECROW = new ModelLayerLocation(new ResourceLocation(Constants.MOD_ID, "scarecrow"), "scarecrow");
 
     public static final ModelLayerLocation CITIZEN = new ModelLayerLocation(new ResourceLocation(Constants.MOD_ID, "citizen"), "citizen");
@@ -159,6 +161,8 @@ public class ClientRegistryHandler
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event)
     {
         event.registerLayerDefinition(MERCENARY, MercenaryModel::createMesh);
+
+        event.registerLayerDefinition(BARBARIAN, ModelBarbarian::createMesh);
 
         event.registerLayerDefinition(AMAZON, ModelAmazon::createMesh);
         event.registerLayerDefinition(AMAZON_CHIEF, ModelAmazonChief::createMesh);

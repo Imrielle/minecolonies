@@ -19,10 +19,9 @@ public class AmazonModel<T extends AbstractEntityMinecoloniesMonster> extends Hu
     public void setupAnim(@NotNull final AbstractEntityMinecoloniesMonster entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
     {
         super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        head.y -= 3;
-        rightLeg.y -= 3.5;
-        leftLeg.y -= 3.5;
-        rightArm.y -= 2;
-        leftArm.y -= 2;
+        head.y -= 5;
+        body.y -= 4;
+        rightArm.y -= 3;
+        leftArm.y -= 3;
     }
 }

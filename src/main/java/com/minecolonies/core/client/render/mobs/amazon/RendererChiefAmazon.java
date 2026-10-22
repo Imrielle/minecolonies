@@ -15,7 +15,8 @@ public class RendererChiefAmazon extends AbstractRendererAmazon<AbstractEntityMi
     /**
      * Texture of the entity.
      */
-    private static final ResourceLocation TEXTURE = new ResourceLocation("minecolonies:textures/entity/raiders/amazon_chief.png");
+    private static final ResourceLocation TEXTURE1 = new ResourceLocation("minecolonies:textures/entity/raiders/amazon_chief1.png");
+    private static final ResourceLocation TEXTURE2 = new ResourceLocation("minecolonies:textures/entity/raiders/amazon_chief2.png");
 
     /**
      * Constructor method for renderer
@@ -24,13 +25,17 @@ public class RendererChiefAmazon extends AbstractRendererAmazon<AbstractEntityMi
      */
     public RendererChiefAmazon(final EntityRendererProvider.Context context)
     {
-        super(context, new ModelAmazonChief(context.bakeLayer(ClientRegistryHandler.AMAZON_CHIEF)), 0.5F);
+        super(context, new ModelAmazonChief(context.bakeLayer(ClientRegistryHandler.AMAZON)), 0.5F);
     }
 
     @NotNull
     @Override
     public ResourceLocation getTextureLocation(final AbstractEntityMinecoloniesMonster entity)
     {
-        return TEXTURE;
+        if (entity.getTextureId() == 1)
+        {
+            return TEXTURE2;
+        }
+        return TEXTURE1;
     }
 }
